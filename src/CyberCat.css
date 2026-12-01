@@ -1,0 +1,93 @@
+.cyber-cat {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 42px;
+  height: 42px;
+  z-index: 10;
+  pointer-events: none;
+  user-select: none;
+  contain: layout style;
+}
+.cyber-cat * {
+  pointer-events: none;
+}
+.cat-direction,
+.cyber-cat svg {
+  width: 100%;
+  height: 100%;
+}
+.cyber-cat[data-face="left"] .cat-direction {
+  transform: scaleX(-1);
+}
+.cat-toggle svg {
+  width: 25px;
+  height: 25px;
+}
+.cat-toggle[aria-pressed="false"] svg {
+  opacity: 0.55;
+}
+:is(.cat-toggle, .cyber-cat) :is(.curl, .striding, .lids) {
+  display: none;
+}
+.cyber-cat:is([data-pose="walk"], [data-pose="run"]) .striding,
+.cyber-cat[data-pose="sleep"] :is(.curl, .lids) {
+  display: inline;
+}
+.cyber-cat:is([data-pose="walk"], [data-pose="run"]) .sitting,
+.cyber-cat[data-pose="sleep"] :is(.upright, .tail) {
+  display: none;
+}
+.cyber-cat[data-pose="walk"] svg,
+.cyber-cat[data-pose="run"] svg {
+  animation: cat-step 0.32s steps(2, end) infinite;
+}
+.cyber-cat[data-pose="run"] svg {
+  animation-duration: 0.18s;
+}
+.cyber-cat[data-pose="sit"] .eyes {
+  animation: cat-blink 4.1s steps(1) infinite;
+}
+.cat-heart {
+  display: none;
+  position: absolute;
+  right: 2px;
+  top: -2px;
+  color: var(--mint);
+  font: 14px/1 monospace;
+}
+.cyber-cat[data-heart="true"] .cat-heart {
+  display: block;
+  animation: cat-heart 0.62s ease-out forwards;
+}
+@keyframes cat-step {
+  50% {
+    transform: translateY(-2px) rotate(2deg);
+  }
+}
+@keyframes cat-blink {
+  96% {
+    opacity: 0;
+  }
+  99% {
+    opacity: 1;
+  }
+}
+@keyframes cat-heart {
+  to {
+    transform: translateY(-9px);
+    opacity: 0;
+  }
+}
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .cat-toggle,
+  .cyber-cat {
+    display: none !important;
+  }
+}
+@media print {
+  .cat-toggle,
+  .cyber-cat {
+    display: none !important;
+  }
+}
